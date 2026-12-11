@@ -5,9 +5,9 @@ use std::{
 
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct TextStats {
-    pub lines: usize,
-    pub words: usize,
-    pub characters: usize,
+    pub lines: u64,
+    pub words: u64,
+    pub characters: u64,
 }
 
 impl TextStats {
@@ -67,15 +67,15 @@ impl Counter {
         for ch in text.chars() {
             self.stats.characters += 1;
             self.unterminated_line = ch != '\n';
-            self.stats.lines += usize::from(!self.unterminated_line);
+            self.stats.lines += u64::from(!self.unterminated_line);
             let is_word_char = !ch.is_whitespace();
-            self.stats.words += usize::from(is_word_char && !self.in_word);
+            self.stats.words += u64::from(is_word_char && !self.in_word);
             self.in_word = is_word_char;
         }
     }
 
     fn finish(mut self) -> TextStats {
-        self.stats.lines += usize::from(self.unterminated_line);
+        self.stats.lines += u64::from(self.unterminated_line);
         self.stats
     }
 }
@@ -84,7 +84,7 @@ impl Counter {
 mod tests {
     use std::io::{ErrorKind, Read};
 
-    use super::TextStats;
+    use super::{Counter, TextStats};
 
     #[test]
     fn empty_input_has_no_lines_words_or_characters() {
@@ -138,5 +138,27 @@ mod tests {
                 ErrorKind::InvalidData
             );
         }
+    }
+
+    #[test]
+    fn counters_can_exceed_the_32_bit_limit() {
+        let limit = u64::from(u32::MAX);
+        let mut counter = Counter {
+            stats: TextStats {
+                lines: limit,
+                words: limit,
+                characters: limit,
+            },
+            ..Counter::default()
+        };
+        counter.push("a\nb");
+        assert_eq!(
+            counter.finish(),
+            TextStats {
+                lines: limit + 2,
+                words: limit + 2,
+                characters: limit + 3,
+            }
+        );
     }
 }
