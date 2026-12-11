@@ -1,0 +1,8 @@
+[package]
+name = "rust-sample-app"
+version = "0.1.0"
+edition = "2024"
+description = "Count lines, words, and characters in UTF-8 text"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
