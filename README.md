@@ -1,5 +1,7 @@
 # Rust Sample App
 
+[![CI](https://github.com/sumoward/rust-sample-app/actions/workflows/ci.yml/badge.svg)](https://github.com/sumoward/rust-sample-app/actions/workflows/ci.yml) [![Rust](https://img.shields.io/badge/Rust-Cargo-dea584.svg)](Cargo.toml)
+
 A small command-line tool that counts lines, words, and characters in UTF-8 text.
 
 ## Run it
