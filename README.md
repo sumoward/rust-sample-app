@@ -31,3 +31,14 @@ cargo fmt --check
 cargo clippy --all-targets --locked -- -D warnings
 cargo test --locked
 ```
+
+## Documentation
+
+- Wiki: https://github.com/sumoward/rust-sample-app/wiki
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Security: [SECURITY.md](SECURITY.md)
+- Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
